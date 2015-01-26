@@ -4,7 +4,7 @@ Q：RStudio安裝後，啟動時顯示有錯誤？
 - Win 7 若是使用中文名稱作為主要使用者帳號，R Studio可能會無法正常運作，建議另設一英文帳號安裝。
 
 Q：如何安裝套件？
-有兩種作法：
+有兩種作法：  
 1. install.package(“套件名稱”)  
 2. 使用UI: Tools -> Install Packages….
 
@@ -28,7 +28,7 @@ Q：為什麼資料讀不進來？
 Q：資料裡面有中文，但讀進來是亂碼？
 - Win版本R Studio的另一個issue (原身的R console不會亂碼)，是讀取正常但左上角View中是亂碼。如果以head(), sample()等函數取出一部分data frame，在console頁面可看見正常編碼中文，那資料便可以使用。
 
-Q：資料讀進來後，中文內容可以顯示，但是中文欄位名稱顯示亂碼
+Q：資料讀進來後，中文內容可以顯示，但是中文欄位名稱顯示亂碼  
 1. 在命令列執行 Sys.getlocale(category = "LC_ALL") 檢查您的環境是否類似以下結果：
 ```{r}
 [1] "LC_COLLATE=Chinese (Traditional)_Taiwan.950;LC_CTYPE=Chinese (Traditional)_Taiwan.950;LC_MONETARY=Chinese (Traditional)_Taiwan.950;LC_NUMERIC=C;LC_TIME=Chinese (Traditional)_Taiwan.950"
