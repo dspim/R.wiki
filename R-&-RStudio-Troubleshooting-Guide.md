@@ -14,7 +14,7 @@ Q：為什麼套件安裝失敗？
 
 Q：如何載入套件？
 - 套件必須先經過安裝，才能載入
-- 用library(“套件名稱”) 可以成功load進來使用函數
+- 用library("套件名稱") 可以成功load進來使用函數
 - 可以利用installed.package(“套件名稱”) 來查詢套件是否已經被安裝
 - 也可以在 R Studio 右下角視窗中的 Packages 頁面查詢套件是否被有列出，(欲載入該套件，在套件名稱前核取方塊即可)
 - 部分套件在load時會顯示一些以紅字表示的提示訊息，有時是該套件中的函數覆蓋R的基本函數（如dplyr中也有filter），有時是其他訊息（如開發社群mailing list），但這些都不一定是error，請放心使用。
@@ -33,7 +33,7 @@ Q：資料讀進來後，中文內容可以顯示，但是中文欄位名稱顯�
 ```{r}
 [1] "LC_COLLATE=Chinese (Traditional)_Taiwan.950;LC_CTYPE=Chinese (Traditional)_Taiwan.950;LC_MONETARY=Chinese (Traditional)_Taiwan.950;LC_NUMERIC=C;LC_TIME=Chinese (Traditional)_Taiwan.950"
 ```
-- 如果不是，請在命令列執行 Sys.setlocale(category = "LC_ALL", locale = "cht")
+- 如果不是，請在命令列執行 Sys.setlocale(category = "LC_ALL", locale = "cht") 或 Sys.setlocale(category = "LC_ALL", locale = "zh_TW.UTF-8")
 
 Q：讀進來的data frame欄位名稱是中文，無法使用？
 R Studio雖採自然語言處理，但有時並不完全支援中文欄位，請以names(data.frame名稱) <- c(“新欄位名稱1”,”新欄位名稱2”,.....) 將欄位名稱重新編寫成英文。
