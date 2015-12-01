@@ -35,6 +35,12 @@ Q：資料讀進來後，中文內容可以顯示，但是中文欄位名稱顯�
 ```
 - 如果不是，請在命令列執行 Sys.setlocale(category = "LC_ALL", locale = "cht") 或 Sys.setlocale(category = "LC_ALL", locale = "zh_TW.UTF-8")
 
+- 一勞永逸的做法就是自訂 .Rprofile 檔，請執行以下程式碼，會在 Mac 的 Home 目錄下新增一個 .Rprofile 檔，每次開啟 R-studio 時會自動執行 Sys.setlocale(category = "LC_ALL", locale = "zh_TW.UTF-8")
+---{r}
+cat('
+Sys.setlocale(category = "LC_ALL", locale = "zh_TW.UTF-8")
+', file = '~/.Rprofile', append = TRUE)
+---
 Q：讀進來的data frame欄位名稱是中文，無法使用？
 R Studio雖採自然語言處理，但有時並不完全支援中文欄位，請以names(data.frame名稱) <- c(“新欄位名稱1”,”新欄位名稱2”,.....) 將欄位名稱重新編寫成英文。
 
