@@ -45,6 +45,15 @@ Sys.setlocale(category = "LC_ALL", locale = "zh_TW.UTF-8")
 Q：讀進來的data frame欄位名稱是中文，無法使用？
 R Studio雖採自然語言處理，但有時並不完全支援中文欄位，請以names(data.frame名稱) <- c(“新欄位名稱1”,”新欄位名稱2”,.....) 將欄位名稱重新編寫成英文。
 
+Q：read.csv, windows 讀取中文檔案出問題，可嘗試改寫以下程式
+```{r}
+# Sol(1)
+f <- read.csv("中文檔.csv", fileEncoding = "big5")
+
+# Sol(2)
+f$var <- iconv(f$var, from = "utf8", to = "big5")
+
+```
 ## 三、繪圖
 Q：座標軸標籤出現方塊，無法正常顯示中文？
 - Mac的預設字型serif沒有中文，請在呼叫繪圖函數前先以par(familiy=”STHeiti”)重新設定字型。
