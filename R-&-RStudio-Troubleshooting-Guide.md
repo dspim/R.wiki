@@ -28,14 +28,15 @@ Q：為什麼資料讀不進來？
 Q：資料裡面有中文，但讀進來是亂碼？
 - Win版本R Studio的另一個issue (原身的R console不會亂碼)，是讀取正常但左上角View中是亂碼。如果以head(), sample()等函數取出一部分data frame，在console頁面可看見正常編碼中文，那資料便可以使用。
 
-Q：資料讀進來後，中文內容可以顯示，但是中文欄位名稱顯示亂碼  
+Q：Windows 使用者資料讀進來後，中文內容可以顯示，但是中文欄位名稱顯示亂碼  
 - 在命令列執行 Sys.getlocale(category = "LC_ALL") 檢查您的環境是否類似以下結果：
 ```{r}
 [1] "LC_COLLATE=Chinese (Traditional)_Taiwan.950;LC_CTYPE=Chinese (Traditional)_Taiwan.950;LC_MONETARY=Chinese (Traditional)_Taiwan.950;LC_NUMERIC=C;LC_TIME=Chinese (Traditional)_Taiwan.950"
 ```
-- 如果不是，請在命令列執行 Sys.setlocale(category = "LC_ALL", locale = "cht") 或 Sys.setlocale(category = "LC_ALL", locale = "zh_TW.UTF-8")
-
+- 如果不是，請在命令列執行 Sys.setlocale(category = "LC_ALL", locale = "cht") 
+- Mac 使用者 Sys.setlocale(category = "LC_ALL", locale = "zh_TW.UTF-8")
 - 一勞永逸的做法就是自訂 .Rprofile 檔，請執行以下程式碼，會在 Mac 的 Home 目錄下新增一個 .Rprofile 檔，每次開啟 R-studio 時會自動執行 Sys.setlocale(category = "LC_ALL", locale = "zh_TW.UTF-8")
+
 ```{r}
 cat('
 Sys.setlocale(category = "LC_ALL", locale = "zh_TW.UTF-8")
