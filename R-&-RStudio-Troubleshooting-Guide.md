@@ -44,7 +44,6 @@ row_count <- length(data) # 計算 column 與 count 個數。
  write.table(fix_data[2:row_count,], file = "fix_A_lvr_land_A.CSV", sep = ",", col.names = fix_data[1,]) # 將資料輸出，輸出注意一點，因為第一 row 是欄位名稱，所以記得指標要從 2 開始，指標 1 的部分要放到 col.names。
 ```
 
-
 Q：資料裡面有中文，但讀進來是亂碼？
 - Windows版本R Studio的另一個issue (原身的R console不會亂碼)，是讀取正常但左上角View中是亂碼。如果以head(), sample()等函數取出一部分data frame，在console頁面可看見正常編碼中文，那資料便可以使用。
 
@@ -94,3 +93,6 @@ A：在R中，單等號是賦值的意思 (把右邊的值賦予左邊的變數)
 > a == 2 # 判斷 a 是否為 2
 [1] FALSE
 ```
+
+Q: 在Factor的範例中，為什麼已經設定了level，卻又要取得level？
+A: 設定Level的時機：例如確定問卷中的血型資料只有四種，設定level可以讓填錯的資料變成NA，之後可以用排除NA來去除填錯的資料。取得Level的時機：讀取外部資料的欄位時，可以看資料的Level來確認資料是否make sense。
