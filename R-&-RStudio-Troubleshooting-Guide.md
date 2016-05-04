@@ -78,7 +78,7 @@ f$var <- iconv(f$var, from = "utf8", to = "big5")
 
 ## 三、繪圖
 Q：座標軸標籤出現方塊，無法正常顯示中文？
-- Mac的預設字型serif沒有中文，請在呼叫繪圖函數前先以par(family=”STHeiti”)重新設定字型。
+- Mac的預設字型serif沒有中文，請在呼叫繪圖函數前先以`par(family="STHeiti")`重新設定字型。
 - 另外要注意的是，Rmarkdown使用Post Script字形，有時即使以par重新設定還是無法正常顯示。
 
 ## 四、R語言基礎指令
